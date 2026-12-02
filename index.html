@@ -94,7 +94,7 @@
       scrollbar-width: none;
     }
 
-    /* Deck 3D Interactivo - Sección 03 Comercial */
+    /* Deck 3D Interactivo - Sección 01 Comercial */
     .commercial-deck-card {
       grid-area: 1 / 1;
       transform-style: preserve-3d;
@@ -106,9 +106,31 @@
                   border-color 0.3s ease;
     }
 
+    .commercial-deck-card.is-dragging {
+      transition: none !important;
+    }
+
+    /* EPK Mobile 3D Carousel */
+    #epkMobileCarousel {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      padding-left: calc(50% - 120px);
+      padding-right: calc(50% - 120px);
+    }
+
+    .epk-mobile-card {
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .commercial-deck-card {
         transition: opacity 0.2s ease;
+      }
+      .epk-mobile-card {
+        transform: none !important;
       }
     }
 
@@ -160,9 +182,9 @@
 
       <!-- Menú central (oculto en < 640px) -->
       <nav aria-label="Navegación principal" class="hidden sm:flex items-center gap-4 md:gap-7 text-sm font-medium text-slate-500">
-        <a href="#apps" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Apps</a>
-        <a href="#artistas" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Artistas</a>
         <a href="#comercial" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Webs</a>
+        <a href="#artistas" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Artistas</a>
+        <a href="#apps" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Apps</a>
         <a href="#contacto" class="min-h-[44px] inline-flex items-center px-2.5 rounded-full whitespace-nowrap hover:text-[#0F172A] active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">Contacto</a>
       </nav>
 
@@ -203,7 +225,7 @@
         Diseño &amp; Desarrollo Web
       </p>
 
-      <a href="#apps" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium tracking-wide shadow-xl border border-white/10 transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
+      <a href="#comercial" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium tracking-wide shadow-xl border border-white/10 transition-all hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
         <span>Ver proyectos</span>
         <span>↓</span>
       </a>
@@ -217,92 +239,89 @@
   <main class="w-full">
 
     <!-- ======================================================================= -->
-    <!-- SECCIÓN 01: MI VÉLEZ (SILVER SERENO + TARJETA BLANCO PURO)              -->
+    <!-- SECCIÓN 01: SOLUCIONES COMERCIALES & NEGOCIOS (DECK 3D INTERACTIVO)     -->
     <!-- ======================================================================= -->
-    <section id="apps" class="scroll-mt-24 w-full bg-[#F1F5F9] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200/60">
-      <div class="max-w-6xl mx-auto">
+    <section id="comercial" class="scroll-mt-24 w-full bg-[#F8FAFC] py-16 sm:py-24 border-t border-b border-slate-200/60 overflow-x-clip">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Encabezado Técnico -->
-        <div class="mb-8 pb-4 border-b border-slate-200/60">
-          <span class="font-mono text-xs uppercase tracking-wider text-slate-500 block">
-            01 // Aplicaciones &amp; Producto Digital
-          </span>
+        <!-- Encabezado Editorial -->
+        <div class="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12 pb-5 border-b border-slate-200/60">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 block mb-2">
+              01 // Soluciones Comerciales &amp; Negocios
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tightest">
+              E-Commerce y Plataformas de Venta
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#64748B] max-w-md font-normal leading-relaxed">
+            Páginas web rápidas, claras y orientadas a resultados comerciales: reservas directas, catálogo digital y captación de clientes. Tocá una tarjeta lateral para traerla al frente.
+          </p>
         </div>
 
-        <!-- Tarjeta de Proyecto -->
-        <div class="bg-white rounded-[32px] border border-slate-200/80 shadow-[0_12px_40px_rgba(15,23,42,0.04)] hover:shadow-[0_20px_50px_rgba(15,23,42,0.07)] transition-all duration-300">
+      </div>
 
-          <div class="flex flex-col lg:flex-row items-center gap-10 p-6 sm:p-10 lg:p-12">
+      <!-- Escenario Deck 3D Interactivo (overflow-x-clip wrapper + overflow-x-visible track) -->
+      <div class="relative w-full overflow-x-clip">
+        <div class="relative max-w-6xl mx-auto sm:px-6 lg:px-8">
 
-            <!-- Columna Izquierda: Información & CTA -->
-            <div class="w-full lg:w-1/2 space-y-6">
+          <!-- Flecha Anterior (Desktop) -->
+          <button id="commercialDeckPrevSide" type="button" aria-label="Proyecto anterior" class="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
-              <div class="space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#0055A5]"></span>
-                  <span>Concept App · Mobile UX/UI</span>
-                </div>
-                <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tightest leading-tight">
-                  Mi Vélez — Ecosistema Digital para Socios
-                </h2>
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  Rediseño mobile-first pensado para agilizar el día de partido y la vida del club: carnet digital dinámico con QR, reserva de actividades deportivas en el Polideportivo y gestión de cuotas sin fricción.
-                </p>
-              </div>
+          <!-- Flecha Siguiente (Desktop) -->
+          <button id="commercialDeckNextSide" type="button" aria-label="Proyecto siguiente" class="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
 
-              <!-- Botón Primario -->
-              <div class="pt-1">
-                <a href="https://velezapp.netlify.app" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-7 py-3.5 rounded-full bg-[#0055A5] hover:bg-[#004282] text-white font-medium text-sm transition-all shadow-md hover:shadow-lg active:scale-95 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
-                  <span>Explorar prototipo navegable ↗</span>
-                </a>
-              </div>
-
+          <!-- Contenedor 3D Centrado (w-[86vw] max-w-[360px] en mobile, abanico amplio en desktop) -->
+          <div id="commercialDeckViewport" class="relative w-[86vw] max-w-[360px] sm:w-full sm:max-w-[540px] lg:max-w-[640px] mx-auto pt-4 sm:pt-8 pb-6 sm:pb-10 overflow-x-visible touch-pan-y rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]/40" style="perspective: 1200px;" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Proyectos comerciales destacados">
+            <div id="commercialDeckTrack" class="grid relative w-full overflow-x-visible" style="transform-style: preserve-3d;">
+              <!-- Tarjetas generadas dinámicamente desde COMMERCIAL_PROJECTS -->
             </div>
-
-            <!-- Columna Derecha: Mockup Mobile con Sombra Dinámica en Perspectiva -->
-            <div class="w-full lg:w-1/2 flex justify-center">
-              <div id="velezPhoneStage" class="relative py-4 px-4 sm:px-8 flex items-center justify-center">
-                <!-- Sombra dinámica en perspectiva -->
-                <div id="velezPhoneShadow" class="pointer-events-none absolute inset-x-8 bottom-1 top-8 rounded-[48px] bg-[#0055A5]/20 blur-2xl transition-transform duration-300 ease-out" aria-hidden="true"></div>
-
-                <!-- Chasis Smartphone -->
-                <div id="velezPhoneChassis" class="relative w-[260px] sm:w-[300px] max-w-full aspect-[9/19] rounded-[44px] bg-[#0F172A] p-2.5 shadow-2xl border border-slate-700/50 flex flex-col overflow-hidden mx-auto select-none transition-transform duration-300 ease-out will-change-transform">
-
-                  <!-- Barra de Estado Superior Física -->
-                  <div class="w-full h-9 shrink-0 flex items-center justify-between px-5 text-white/70 text-[11px] select-none bg-[#0F172A]">
-                    <span class="font-semibold text-white/90">9:41</span>
-                    <div class="w-[60px] h-3 bg-black/90 rounded-full mx-auto flex items-center justify-center">
-                      <span class="w-1.5 h-1.5 rounded-full bg-[#0055A5]"></span>
-                    </div>
-                    <div class="flex items-center gap-1.5 text-[10px] text-white/80">
-                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
-                      <div class="w-4 h-2 border border-white/70 rounded-[2px] p-[1px] flex items-center">
-                        <div class="h-full w-2.5 bg-white rounded-[1px]"></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Contenedor del Video -->
-                  <div class="w-full flex-1 rounded-b-[34px] rounded-t-[12px] overflow-hidden bg-black relative">
-                    <video id="velezAppVideo" class="w-full h-full object-cover object-top" autoplay loop muted playsinline webkit-playsinline preload="auto">
-                      <source src="./vid/AppVelez.mp4" type="video/mp4">
-                    </video>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
           </div>
 
         </div>
+      </div>
+
+      <!-- Controles inferiores: Prev / Dots con Nombre / Next -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6 flex flex-col items-center gap-4">
+        <div class="flex items-center justify-center gap-3 w-full max-w-3xl">
+          <button id="commercialDeckPrev" type="button" aria-label="Proyecto anterior" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <div id="commercialDeckDots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Seleccionar proyecto comercial">
+            <!-- Indicadores generados dinámicamente -->
+          </div>
+
+          <button id="commercialDeckNext" type="button" aria-label="Proyecto siguiente" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-[11px] font-mono text-slate-400 tracking-wide text-center">
+          <span id="commercialDeckCounter">01 / 05</span>
+          <span class="mx-2 text-slate-300">·</span>
+          <span class="sm:hidden">Deslizá o tocá los costados para navegar</span>
+          <span class="hidden sm:inline">Clic en las tarjetas laterales para pasar · Clic al frente para Caso de Estudio</span>
+        </p>
       </div>
     </section>
 
     <!-- ======================================================================= -->
     <!-- SECCIÓN 02: EPK & WEBS PARA ARTISTAS (QUIEBRE A DARK MODE / CLUB)       -->
     <!-- ======================================================================= -->
-    <section id="artistas" class="scroll-mt-24 w-full bg-[#0A0D14] text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-y border-slate-800 relative overflow-hidden">
+    <section id="artistas" class="scroll-mt-24 w-full bg-[#0A0D14] text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800 relative overflow-hidden">
 
       <!-- Resplandor ambiental club en azul eléctrico -->
       <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[320px] sm:w-[700px] max-w-full h-[280px] sm:h-[360px] rounded-full bg-[#0055A5]/20 blur-[140px]" aria-hidden="true"></div>
@@ -310,7 +329,7 @@
       <div class="max-w-6xl mx-auto relative z-10">
 
         <!-- Encabezado Dark Mode -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-5 border-b border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 pb-5 border-b border-slate-800">
           <div>
             <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400 block mb-2">
               02 // Música &amp; Entretenimiento
@@ -324,11 +343,11 @@
           </p>
         </div>
 
-        <!-- Mobile (< 768px): Carrusel Horizontal Táctil (Autoplay directo para iOS/Safari) -->
-        <div id="epkMobileCarousel" class="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 pb-6 px-4 -mx-4 scrollbar-none">
+        <!-- Mobile (< 768px): Carrusel 3D Interactivo sincronizado con scroll/swipe -->
+        <div id="epkMobileCarousel" class="flex md:hidden overflow-x-auto snap-x snap-mandatory gap-4 py-8 -mx-4 scrollbar-none" aria-label="Mockups EPK en perspectiva 3D">
 
           <!-- MOBILE CARD 01: JANSOUND -->
-          <div class="epk-mobile-card snap-center shrink-0 w-[260px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none">
+          <div class="epk-mobile-card snap-center shrink-0 w-[240px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none cursor-pointer" data-artist="Jansound">
             <div class="w-full h-8 shrink-0 flex items-center justify-between px-4 text-white/70 text-[10px] bg-[#111827]">
               <span class="font-semibold text-white/90">9:41</span>
               <div class="w-[52px] h-2.5 bg-black/90 rounded-full mx-auto"></div>
@@ -342,7 +361,7 @@
           </div>
 
           <!-- MOBILE CARD 02: ALEJO V -->
-          <div class="epk-mobile-card snap-center shrink-0 w-[260px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none">
+          <div class="epk-mobile-card snap-center shrink-0 w-[240px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none cursor-pointer" data-artist="Alejo V">
             <div class="w-full h-8 shrink-0 flex items-center justify-between px-4 text-white/70 text-[10px] bg-[#111827]">
               <span class="font-semibold text-white/90">9:41</span>
               <div class="w-[52px] h-2.5 bg-black/90 rounded-full mx-auto"></div>
@@ -356,7 +375,7 @@
           </div>
 
           <!-- MOBILE CARD 03: DANTE TOTO -->
-          <div class="epk-mobile-card snap-center shrink-0 w-[260px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none">
+          <div class="epk-mobile-card snap-center shrink-0 w-[240px] aspect-[9/19] rounded-[40px] bg-[#111827] p-2.5 shadow-2xl border border-slate-700/70 flex flex-col overflow-hidden select-none cursor-pointer" data-artist="Dante Toto">
             <div class="w-full h-8 shrink-0 flex items-center justify-between px-4 text-white/70 text-[10px] bg-[#111827]">
               <span class="font-semibold text-white/90">9:41</span>
               <div class="w-[52px] h-2.5 bg-black/90 rounded-full mx-auto"></div>
@@ -443,80 +462,85 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- SECCIÓN 03: SOLUCIONES COMERCIALES & NEGOCIOS (DECK 3D INTERACTIVO)     -->
+    <!-- SECCIÓN 03: MI VÉLEZ (PRODUCTO DIGITAL & UX)                            -->
     <!-- ======================================================================= -->
-    <section id="comercial" class="scroll-mt-24 w-full bg-[#F8FAFC] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60 overflow-x-clip">
+    <section id="apps" class="scroll-mt-24 w-full bg-[#F8FAFC] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60">
       <div class="max-w-6xl mx-auto">
 
-        <!-- Encabezado Editorial -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-5 border-b border-slate-200/60">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 block mb-2">
-              03 // Soluciones Comerciales &amp; Negocios
-            </span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tightest">
-              E-Commerce y Plataformas de Venta
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-[#64748B] max-w-md font-normal leading-relaxed">
-            Páginas web rápidas, claras y orientadas a resultados comerciales: reservas directas, catálogo digital y captación de clientes. Tocá una tarjeta del mazo para traerla al frente.
-          </p>
+        <!-- Encabezado Técnico -->
+        <div class="mb-8 pb-4 border-b border-slate-200/60">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-500 block">
+            03 // Producto Digital &amp; UX
+          </span>
         </div>
 
-        <!-- Escenario Deck 3D Interactivo -->
-        <div class="relative max-w-5xl mx-auto">
+        <!-- Tarjeta de Proyecto -->
+        <div class="bg-white rounded-[32px] border border-slate-200/80 shadow-[0_12px_40px_rgba(15,23,42,0.04)] hover:shadow-[0_20px_50px_rgba(15,23,42,0.07)] transition-all duration-300">
 
-          <!-- Flecha Anterior (Desktop) -->
-          <button id="commercialDeckPrevSide" type="button" aria-label="Proyecto anterior" class="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+          <div class="flex flex-col lg:flex-row items-center gap-10 p-6 sm:p-10 lg:p-12">
 
-          <!-- Flecha Siguiente (Desktop) -->
-          <button id="commercialDeckNextSide" type="button" aria-label="Proyecto siguiente" class="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+            <!-- Columna Izquierda: Información & CTA -->
+            <div class="w-full lg:w-1/2 space-y-6">
 
-          <!-- Contenedor 3D Centrado (1 card activa + apiladas atrás) -->
-          <div id="commercialDeckViewport" class="relative max-w-2xl mx-auto pt-20 sm:pt-12 pb-6 sm:pb-8 touch-pan-y rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]/40" style="perspective: 1200px;" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Proyectos comerciales destacados">
-            <div id="commercialDeckTrack" class="grid relative w-full" style="transform-style: preserve-3d;">
-              <!-- Tarjetas generadas dinámicamente desde COMMERCIAL_PROJECTS -->
-            </div>
-          </div>
+              <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0055A5]"></span>
+                  <span>Concept App · Mobile UX/UI</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tightest leading-tight">
+                  Mi Vélez — Ecosistema Digital para Socios
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                  Rediseño mobile-first pensado para agilizar el día de partido y la vida del club: carnet digital dinámico con QR, reserva de actividades deportivas en el Polideportivo y gestión de cuotas sin fricción.
+                </p>
+              </div>
 
-        </div>
+              <!-- Botón Primario -->
+              <div class="pt-1">
+                <a href="https://velezapp.netlify.app" target="_blank" rel="noopener noreferrer" class="min-h-[44px] px-7 py-3.5 rounded-full bg-[#0055A5] hover:bg-[#004282] text-white font-medium text-sm transition-all shadow-md hover:shadow-lg active:scale-95 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
+                  <span>Explorar prototipo navegable ↗</span>
+                </a>
+              </div>
 
-        <!-- Controles inferiores: Prev / Dots con Nombre / Next -->
-        <div class="mt-4 sm:mt-6 flex flex-col items-center gap-4">
-          <div class="flex items-center justify-center gap-3 w-full max-w-3xl">
-            <button id="commercialDeckPrev" type="button" aria-label="Proyecto anterior" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <div id="commercialDeckDots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Seleccionar proyecto comercial">
-              <!-- Indicadores generados dinámicamente -->
             </div>
 
-            <button id="commercialDeckNext" type="button" aria-label="Proyecto siguiente" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            <!-- Columna Derecha: Mockup Mobile con Sombra Dinámica en Perspectiva -->
+            <div class="w-full lg:w-1/2 flex justify-center">
+              <div id="velezPhoneStage" class="relative py-4 px-4 sm:px-8 flex items-center justify-center">
+                <!-- Sombra dinámica en perspectiva -->
+                <div id="velezPhoneShadow" class="pointer-events-none absolute inset-x-8 bottom-1 top-8 rounded-[48px] bg-[#0055A5]/20 blur-2xl transition-transform duration-300 ease-out" aria-hidden="true"></div>
+
+                <!-- Chasis Smartphone -->
+                <div id="velezPhoneChassis" class="relative w-[260px] sm:w-[300px] max-w-full aspect-[9/19] rounded-[44px] bg-[#0F172A] p-2.5 shadow-2xl border border-slate-700/50 flex flex-col overflow-hidden mx-auto select-none transition-transform duration-300 ease-out will-change-transform">
+
+                  <!-- Barra de Estado Superior Física -->
+                  <div class="w-full h-9 shrink-0 flex items-center justify-between px-5 text-white/70 text-[11px] select-none bg-[#0F172A]">
+                    <span class="font-semibold text-white/90">9:41</span>
+                    <div class="w-[60px] h-3 bg-black/90 rounded-full mx-auto flex items-center justify-center">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#0055A5]"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-white/80">
+                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+                      <div class="w-4 h-2 border border-white/70 rounded-[2px] p-[1px] flex items-center">
+                        <div class="h-full w-2.5 bg-white rounded-[1px]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Contenedor del Video -->
+                  <div class="w-full flex-1 rounded-b-[34px] rounded-t-[12px] overflow-hidden bg-black relative">
+                    <video id="velezAppVideo" class="w-full h-full object-cover object-top" autoplay loop muted playsinline webkit-playsinline preload="auto">
+                      <source src="./vid/AppVelez.mp4" type="video/mp4">
+                    </video>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          <p class="text-[11px] font-mono text-slate-400 tracking-wide text-center">
-            <span id="commercialDeckCounter">01 / 05</span>
-            <span class="mx-2 text-slate-300">·</span>
-            <span class="sm:hidden">Deslizá o tocá el mazo para navegar</span>
-            <span class="hidden sm:inline">Clic en una card atrás para pasar · Clic al frente para Caso de Estudio</span>
-          </p>
         </div>
-
       </div>
     </section>
 
@@ -953,20 +977,87 @@
       }, { passive: true });
     })();
 
-    // 1. Control de Reproducción EPK: Abanico 3D en Desktop y Autoplay Limpio en Mobile
+    // 1. Control de Reproducción EPK: Abanico 3D en Desktop y Carrusel 3D Sincronizado en Mobile
     (function initEpkShowcase() {
       const container = document.getElementById("epkFanContainer");
       const mobileCarousel = document.getElementById("epkMobileCarousel");
 
-      // En mobile (< 768px) o dispositivos táctiles: reproducir automáticamente sin requerir hover
+      // En mobile (< 768px): autoplay + efecto de perspectiva 3D real sincronizado con scroll/swipe
       if (mobileCarousel) {
+        const mobileCards = Array.from(mobileCarousel.querySelectorAll(".epk-mobile-card"));
         const mobileVideos = Array.from(mobileCarousel.querySelectorAll("video"));
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         mobileVideos.forEach((video) => {
           video.muted = true;
           video.playsInline = true;
           video.setAttribute("webkit-playsinline", "");
           video.play().catch(() => {});
         });
+
+        let rafId = null;
+        function updateMobileEpk3D() {
+          rafId = null;
+          if (prefersReduced || mobileCards.length === 0) return;
+
+          const carouselRect = mobileCarousel.getBoundingClientRect();
+          if (carouselRect.width === 0) return;
+
+          const viewportCenter = carouselRect.left + carouselRect.width / 2;
+          const stepWidth = (mobileCards[0].offsetWidth || 240) + 16;
+
+          mobileCards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const cardCenter = rect.left + rect.width / 2;
+            const norm = Math.max(-1.35, Math.min(1.35, (cardCenter - viewportCenter) / stepWidth));
+            const absNorm = Math.min(1, Math.abs(norm));
+
+            const scale = 1 - absNorm * 0.12;        // 1 -> 0.88
+            const rotY = -norm * 18;                 // +18deg izquierda, 0deg centro, -18deg derecha
+            const transZ = -absNorm * 40;            // 0px -> -40px
+            const opacity = 1 - absNorm * 0.24;      // 1 -> 0.76
+
+            card.style.transform = `perspective(1000px) translateZ(${transZ.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            card.style.opacity = opacity.toFixed(3);
+            card.style.zIndex = String(Math.round(30 - absNorm * 15));
+
+            const isCentered = absNorm < 0.35;
+            card.style.boxShadow = isCentered
+              ? "0 28px 60px -12px rgba(0, 85, 165, 0.38), 0 18px 36px -14px rgba(0, 0, 0, 0.8)"
+              : "0 18px 36px -12px rgba(0, 0, 0, 0.65)";
+            card.style.borderColor = isCentered
+              ? "rgba(56, 189, 248, 0.45)"
+              : "rgba(51, 65, 85, 0.7)";
+          });
+        }
+
+        function requestMobileEpk3D() {
+          if (rafId === null) {
+            rafId = requestAnimationFrame(updateMobileEpk3D);
+          }
+        }
+
+        // Tocar un mockup lateral lo centra suavemente
+        mobileCards.forEach((card) => {
+          card.addEventListener("click", () => {
+            const targetScroll = card.offsetLeft - (mobileCarousel.clientWidth - card.offsetWidth) / 2;
+            mobileCarousel.scrollTo({ left: targetScroll, behavior: "smooth" });
+          });
+        });
+
+        mobileCarousel.addEventListener("scroll", requestMobileEpk3D, { passive: true });
+        window.addEventListener("resize", requestMobileEpk3D);
+
+        // Centrar inicialmente en la tarjeta del medio (Alejo V) para mostrar el abanico 3D completo en mobile
+        function centerMiddleCard() {
+          if (mobileCarousel.clientWidth === 0 || mobileCards.length < 2) return;
+          const middleCard = mobileCards[1];
+          const targetScroll = middleCard.offsetLeft - (mobileCarousel.clientWidth - middleCard.offsetWidth) / 2;
+          mobileCarousel.scrollLeft = Math.max(0, targetScroll);
+          updateMobileEpk3D();
+        }
+
+        requestAnimationFrame(centerMiddleCard);
       }
 
       if (!container) return;
@@ -1191,6 +1282,9 @@
       if (!track || !dotsContainer || !viewport) return;
 
       let activeIndex = 0;
+      let hoveredIndex = -1;
+      let dragOffsetX = 0;
+      let isDragging = false;
       let lastFocusedEl = null;
       const total = COMMERCIAL_PROJECTS.length;
       const cardElements = [];
@@ -1207,7 +1301,7 @@
           : "bg-slate-100";
 
         const fallbackMarkup = project.fallbackTheme === "cl-neon"
-          ? `<div class="hidden min-h-[200px] sm:min-h-[280px] items-center justify-center flex-col gap-2 bg-gradient-to-br from-[#0F0F12] via-[#1A1410] to-[#0F0F12] p-6 text-center" data-fallback>
+          ? `<div class="hidden min-h-[180px] sm:min-h-[260px] items-center justify-center flex-col gap-2 bg-gradient-to-br from-[#0F0F12] via-[#1A1410] to-[#0F0F12] p-6 text-center" data-fallback>
                <div class="w-40 h-20 rounded-full border-2 border-[#FF5E1A] shadow-[0_0_28px_rgba(255,94,26,0.75)] opacity-90"></div>
                <span class="font-display font-bold text-lg text-white tracking-tight mt-2">CL Hair Studio</span>
                <span class="text-[11px] font-mono text-[#FF8A50]">Villa Luro · Peluquería &amp; Cuidado Capilar</span>
@@ -1243,7 +1337,7 @@
             </p>
 
             <!-- Tags Técnicos -->
-            <div class="flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2 pt-1">
               ${project.tags.map((tag) => `<span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-mono text-slate-600">${tag}</span>`).join("")}
             </div>
           </div>
@@ -1273,6 +1367,20 @@
             fallbackEl.classList.add("flex");
           });
         }
+
+        // Hover en cards laterales en Desktop para invitar al clic
+        card.addEventListener("mouseenter", () => {
+          if (window.innerWidth >= 640 && idx !== activeIndex) {
+            hoveredIndex = idx;
+            updateDeckLayout();
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (hoveredIndex === idx) {
+            hoveredIndex = -1;
+            updateDeckLayout();
+          }
+        });
 
         // Click en botón "Visitar web en vivo" no dispara el modal ni cambia el mazo
         const liveAnchor = card.querySelector('[data-action="live-link"]');
@@ -1330,66 +1438,79 @@
         const vw = window.innerWidth;
         const isMobile = vw < 640;
         const isDesktop = vw >= 1024;
-        const stepX1 = isDesktop ? 74 : 38;
-        const stepX2 = isDesktop ? 132 : 68;
+        const half = Math.floor(total / 2);
+
+        // Desktop: 148px/230px deja ~110px claramente visibles a cada lado de la card de 640px
+        const stepX1 = isDesktop ? 148 : 102;
+        const stepX2 = isDesktop ? 230 : 162;
+
+        // Mobile: carrusel horizontal con gap-4 (16px) y tarjetas adyacentes asomando por ambos costados
+        const mobileCardW = viewport.clientWidth || Math.min(vw * 0.86, 360);
+        const mobileScaleSide = 0.92;
+        const mobileGap = 16;
+        const mobileStep1 = mobileCardW * (0.5 + mobileScaleSide * 0.5) + mobileGap;
 
         cardElements.forEach((card, idx) => {
           const isActive = idx === activeIndex;
           const actionsEl = card.querySelector(".deck-card-actions");
+          const signed = ((idx - activeIndex + total + half) % total) - half;
+          const absPos = Math.abs(signed);
+
+          card.classList.toggle("is-dragging", isDragging);
+          card.style.transformOrigin = "center center";
 
           if (isMobile) {
-            // Stack vertical 3D en mobile para evitar cualquier desborde horizontal
-            const diff = (idx - activeIndex + total) % total;
-            card.style.transformOrigin = "center top";
+            const dragX = isDragging ? dragOffsetX : 0;
 
-            if (diff === 0) {
-              card.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+            if (signed === 0) {
+              card.style.transform = `translate3d(${dragX}px, 0px, 0px) scale(1) rotateY(0deg)`;
               card.style.zIndex = "40";
               card.style.opacity = "1";
-              card.style.boxShadow = "0 22px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(0, 85, 165, 0.08)";
-            } else if (diff === 1) {
-              card.style.transform = "translate3d(0px, -22px, -55px) scale(0.94)";
+              card.style.pointerEvents = "auto";
+              card.style.boxShadow = "0 20px 44px -14px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(0, 85, 165, 0.08)";
+            } else if (absPos === 1) {
+              const x = signed * mobileStep1 + dragX;
+              card.style.transform = `translate3d(${x.toFixed(1)}px, 6px, -40px) scale(${mobileScaleSide}) rotateY(${-signed * 6}deg)`;
               card.style.zIndex = "30";
-              card.style.opacity = "0.92";
-              card.style.boxShadow = "0 14px 30px -10px rgba(15, 23, 42, 0.10)";
-            } else if (diff === 2) {
-              card.style.transform = "translate3d(0px, -42px, -110px) scale(0.88)";
-              card.style.zIndex = "20";
-              card.style.opacity = "0.78";
-              card.style.boxShadow = "0 10px 24px -10px rgba(15, 23, 42, 0.08)";
-            } else if (diff === 3) {
-              card.style.transform = "translate3d(0px, -58px, -165px) scale(0.82)";
-              card.style.zIndex = "10";
-              card.style.opacity = "0.52";
-              card.style.boxShadow = "0 6px 16px -8px rgba(15, 23, 42, 0.06)";
+              card.style.opacity = "0.86";
+              card.style.pointerEvents = "auto";
+              card.style.boxShadow = "0 14px 30px -12px rgba(15, 23, 42, 0.12)";
             } else {
-              card.style.transform = "translate3d(0px, -70px, -210px) scale(0.76)";
-              card.style.zIndex = "5";
-              card.style.opacity = "0.25";
+              const x = Math.sign(signed) * (mobileStep1 * 1.95) + dragX;
+              card.style.transform = `translate3d(${x.toFixed(1)}px, 12px, -90px) scale(0.84) rotateY(${-Math.sign(signed) * 10}deg)`;
+              card.style.zIndex = "10";
+              card.style.opacity = "0";
+              card.style.pointerEvents = "none";
               card.style.boxShadow = "none";
             }
           } else {
-            // Deck 3D escalonado hacia atrás y a los costados en tablet/desktop
-            const half = Math.floor(total / 2);
-            const signed = ((idx - activeIndex + total + half) % total) - half;
-            const absPos = Math.abs(signed);
-            card.style.transformOrigin = "center center";
+            const isHovered = hoveredIndex === idx && !isActive;
+            const hoverNudgeX = isHovered ? Math.sign(signed) * 16 : 0;
+            const hoverNudgeY = isHovered ? -6 : 0;
 
             if (signed === 0) {
               card.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)";
               card.style.zIndex = "40";
               card.style.opacity = "1";
-              card.style.boxShadow = "0 26px 60px -15px rgba(15, 23, 42, 0.15), 0 10px 26px -8px rgba(0, 85, 165, 0.10)";
+              card.style.pointerEvents = "auto";
+              card.style.boxShadow = "0 28px 64px -16px rgba(15, 23, 42, 0.16), 0 12px 28px -8px rgba(0, 85, 165, 0.10)";
             } else if (absPos === 1) {
-              card.style.transform = `translate3d(${signed * stepX1}px, -14px, -75px) scale(0.94) rotateY(${-signed * 3.5}deg)`;
+              const x = signed * stepX1 + hoverNudgeX;
+              const y = 6 + hoverNudgeY;
+              card.style.transform = `translate3d(${x}px, ${y}px, -65px) scale(${isHovered ? 0.92 : 0.90}) rotateY(${-signed * 8}deg)`;
               card.style.zIndex = "30";
-              card.style.opacity = "0.90";
-              card.style.boxShadow = "0 16px 36px -12px rgba(15, 23, 42, 0.11)";
+              card.style.opacity = isHovered ? "0.98" : "0.92";
+              card.style.pointerEvents = "auto";
+              card.style.boxShadow = "0 20px 44px -14px rgba(15, 23, 42, 0.14)";
             } else {
-              card.style.transform = `translate3d(${Math.sign(signed) * stepX2}px, -26px, -150px) scale(0.88) rotateY(${-Math.sign(signed) * 6}deg)`;
+              const dir = Math.sign(signed);
+              const x = dir * stepX2 + hoverNudgeX;
+              const y = 14 + hoverNudgeY;
+              card.style.transform = `translate3d(${x}px, ${y}px, -145px) scale(${isHovered ? 0.83 : 0.81}) rotateY(${-dir * 13}deg)`;
               card.style.zIndex = "20";
-              card.style.opacity = "0.72";
-              card.style.boxShadow = "0 10px 24px -10px rgba(15, 23, 42, 0.08)";
+              card.style.opacity = isHovered ? "0.82" : "0.66";
+              card.style.pointerEvents = "auto";
+              card.style.boxShadow = "0 12px 28px -10px rgba(15, 23, 42, 0.10)";
             }
           }
 
@@ -1428,6 +1549,7 @@
       }
 
       function setActiveIndex(nextIdx) {
+        hoveredIndex = -1;
         activeIndex = (nextIdx + total) % total;
         updateDeckLayout();
       }
@@ -1446,11 +1568,12 @@
         }
       });
 
-      // Soporte para Swipe Táctil en mobile
+      // Soporte para Swipe Táctil con arrastre en vivo en mobile
       let touchStartX = 0;
       let touchStartY = 0;
       let touchDeltaX = 0;
       let touchDeltaY = 0;
+      let lockedHorizontal = false;
 
       viewport.addEventListener("touchstart", (e) => {
         if (e.touches.length !== 1) return;
@@ -1458,24 +1581,44 @@
         touchStartY = e.touches[0].clientY;
         touchDeltaX = 0;
         touchDeltaY = 0;
+        lockedHorizontal = false;
+        isDragging = false;
       }, { passive: true });
 
       viewport.addEventListener("touchmove", (e) => {
         if (e.touches.length !== 1) return;
         touchDeltaX = e.touches[0].clientX - touchStartX;
         touchDeltaY = e.touches[0].clientY - touchStartY;
+
+        if (!lockedHorizontal && Math.abs(touchDeltaX) > 10 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.2) {
+          lockedHorizontal = true;
+          isDragging = true;
+        }
+
+        if (lockedHorizontal && window.innerWidth < 640) {
+          dragOffsetX = touchDeltaX * 0.85;
+          updateDeckLayout();
+        }
       }, { passive: true });
 
       viewport.addEventListener("touchend", () => {
-        if (Math.abs(touchDeltaX) > 45 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.2) {
+        const wasDragging = isDragging;
+        isDragging = false;
+        dragOffsetX = 0;
+
+        if (Math.abs(touchDeltaX) > 42 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.1) {
           if (touchDeltaX < 0) {
             setActiveIndex(activeIndex + 1);
           } else {
             setActiveIndex(activeIndex - 1);
           }
+        } else if (wasDragging) {
+          updateDeckLayout();
         }
+
         touchDeltaX = 0;
         touchDeltaY = 0;
+        lockedHorizontal = false;
       }, { passive: true });
 
       window.addEventListener("resize", updateDeckLayout);
