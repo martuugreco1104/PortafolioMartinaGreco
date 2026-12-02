@@ -93,6 +93,50 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Deck 3D Interactivo - Sección 03 Comercial */
+    .commercial-deck-card {
+      grid-area: 1 / 1;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s ease,
+                  border-color 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .commercial-deck-card {
+        transition: opacity 0.2s ease;
+      }
+    }
+
+    /* Modal Caso de Estudio */
+    #caseStudyModal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #caseStudyModal.modal-closed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #caseStudyModal.modal-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #caseStudyDialog {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #caseStudyModal.modal-closed #caseStudyDialog {
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+    }
+    #caseStudyModal.modal-open #caseStudyDialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#F1F5F9] text-[#0F172A] font-sans selection:bg-[#0055A5] selection:text-white overflow-x-hidden w-full relative">
@@ -399,13 +443,13 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- SECCIÓN 03: SOLUCIONES COMERCIALES & NEGOCIOS (SILVER EDITORIAL)        -->
+    <!-- SECCIÓN 03: SOLUCIONES COMERCIALES & NEGOCIOS (DECK 3D INTERACTIVO)     -->
     <!-- ======================================================================= -->
-    <section id="comercial" class="scroll-mt-24 w-full bg-[#F8FAFC] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60">
+    <section id="comercial" class="scroll-mt-24 w-full bg-[#F8FAFC] py-20 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60 overflow-x-clip">
       <div class="max-w-6xl mx-auto">
 
         <!-- Encabezado Editorial -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-slate-200/60">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-5 border-b border-slate-200/60">
           <div>
             <span class="font-mono text-xs uppercase tracking-wider text-slate-500 block mb-2">
               03 // Soluciones Comerciales &amp; Negocios
@@ -415,219 +459,62 @@
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-[#64748B] max-w-md font-normal leading-relaxed">
-            Páginas web rápidas, claras y orientadas a resultados comerciales: reservas directas por WhatsApp, catálogo digital y captación de clientes.
+            Páginas web rápidas, claras y orientadas a resultados comerciales: reservas directas, catálogo digital y captación de clientes. Tocá una tarjeta del mazo para traerla al frente.
           </p>
         </div>
 
-        <!-- Grilla de 2 Columnas -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Escenario Deck 3D Interactivo -->
+        <div class="relative max-w-5xl mx-auto">
 
-          <!-- PROYECTO 01: MICROSPARTY -->
-          <article class="group bg-white rounded-3xl p-6 md:p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
-            <div class="space-y-5">
+          <!-- Flecha Anterior (Desktop) -->
+          <button id="commercialDeckPrevSide" type="button" aria-label="Proyecto anterior" class="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
-              <!-- Mockup Safari Minimalista -->
-              <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
-                <div class="px-3.5 py-2.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  </div>
-                  <span class="text-[11px] font-mono text-slate-400">microsparty.com</span>
-                  <span class="w-6"></span>
-                </div>
-                <div class="w-full h-48 sm:h-60 overflow-hidden bg-slate-100">
-                  <img src="./img/Micros_Party.png" alt="MicrosParty" class="w-full h-[135%] object-cover object-top transition-transform duration-700 ease-out group-hover:-translate-y-1/4">
-                </div>
-              </div>
+          <!-- Flecha Siguiente (Desktop) -->
+          <button id="commercialDeckNextSide" type="button" aria-label="Proyecto siguiente" class="hidden lg:flex absolute right-0 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-md hover:shadow-lg items-center justify-center transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
 
-              <!-- Título & Badge -->
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display font-bold text-xl text-slate-900 tracking-tightest">
-                  MicrosParty
-                </h3>
-                <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] text-xs font-medium whitespace-nowrap">
-                  Boletería WhatsApp
-                </span>
-              </div>
+          <!-- Contenedor 3D Centrado (1 card activa + apiladas atrás) -->
+          <div id="commercialDeckViewport" class="relative max-w-2xl mx-auto pt-20 sm:pt-12 pb-6 sm:pb-8 touch-pan-y rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]/40" style="perspective: 1200px;" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Proyectos comerciales destacados">
+            <div id="commercialDeckTrack" class="grid relative w-full" style="transform-style: preserve-3d;">
+              <!-- Tarjetas generadas dinámicamente desde COMMERCIAL_PROJECTS -->
+            </div>
+          </div>
 
-              <!-- Descripción (máx 2 líneas) -->
-              <p class="text-sm text-[#64748B] leading-relaxed font-normal line-clamp-2">
-                Plataforma de traslado a festivales y eventos masivos con flujo de reserva directa por WhatsApp en menos de 1 minuto.
-              </p>
+        </div>
 
-              <!-- Píldoras Técnicas -->
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">UX Mobile</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Catálogo</span>
-              </div>
+        <!-- Controles inferiores: Prev / Dots con Nombre / Next -->
+        <div class="mt-4 sm:mt-6 flex flex-col items-center gap-4">
+          <div class="flex items-center justify-center gap-3 w-full max-w-3xl">
+            <button id="commercialDeckPrev" type="button" aria-label="Proyecto anterior" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
 
+            <div id="commercialDeckDots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="tablist" aria-label="Seleccionar proyecto comercial">
+              <!-- Indicadores generados dinámicamente -->
             </div>
 
-            <!-- CTA Único -->
-            <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end">
-              <a href="https://microsparty.com" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#0055A5] text-white font-medium text-xs sm:text-sm transition-all active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-                <span>Visitar web en vivo ↗</span>
-              </a>
-            </div>
-          </article>
+            <button id="commercialDeckNext" type="button" aria-label="Proyecto siguiente" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-[#0055A5] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0055A5] shadow-sm flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
 
-          <!-- PROYECTO 02: CIRULLO ABOGADOS -->
-          <article class="group bg-white rounded-3xl p-6 md:p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
-            <div class="space-y-5">
-
-              <!-- Mockup Safari Minimalista -->
-              <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
-                <div class="px-3.5 py-2.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  </div>
-                  <span class="text-[11px] font-mono text-slate-400">cirulloabogados.com.ar</span>
-                  <span class="w-6"></span>
-                </div>
-                <div class="w-full h-48 sm:h-60 overflow-hidden bg-slate-100">
-                  <img src="./img/Cirulla_Abogados.png" alt="Cirullo Abogados" class="w-full h-[135%] object-cover object-top transition-transform duration-700 ease-out group-hover:-translate-y-1/4">
-                </div>
-              </div>
-
-              <!-- Título & Badge -->
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display font-bold text-xl text-slate-900 tracking-tightest">
-                  Cirullo Abogados
-                </h3>
-                <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] text-xs font-medium whitespace-nowrap">
-                  Legal &amp; Corporativo
-                </span>
-              </div>
-
-              <!-- Descripción (máx 2 líneas) -->
-              <p class="text-sm text-[#64748B] leading-relaxed font-normal line-clamp-2">
-                Estudio jurídico especializado en derecho penal y asesoramiento legal, diseñado para proyectar autoridad y captar consultas.
-              </p>
-
-              <!-- Píldoras Técnicas -->
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Identidad Formal</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Web Corporativa</span>
-              </div>
-
-            </div>
-
-            <!-- CTA Único -->
-            <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end">
-              <a href="https://cirulloabogados.com.ar/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#0055A5] text-white font-medium text-xs sm:text-sm transition-all active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-                <span>Visitar web en vivo ↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- PROYECTO 03: BYJUDITE -->
-          <article class="group bg-white rounded-3xl p-6 md:p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
-            <div class="space-y-5">
-
-              <!-- Mockup Safari Minimalista -->
-              <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
-                <div class="px-3.5 py-2.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  </div>
-                  <span class="text-[11px] font-mono text-slate-400">www.byjudite.com.ar</span>
-                  <span class="w-6"></span>
-                </div>
-                <div class="w-full h-48 sm:h-60 overflow-hidden bg-slate-100">
-                  <img src="./img/By_Judite.png" alt="By Judité" class="w-full h-[135%] object-cover object-top transition-transform duration-700 ease-out group-hover:-translate-y-1/4">
-                </div>
-              </div>
-
-              <!-- Título & Badge -->
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display font-bold text-xl text-slate-900 tracking-tightest">
-                  By Judité
-                </h3>
-                <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] text-xs font-medium whitespace-nowrap">
-                  Beauty &amp; Skincare
-                </span>
-              </div>
-
-              <!-- Descripción (máx 2 líneas) -->
-              <p class="text-sm text-[#64748B] leading-relaxed font-normal line-clamp-2">
-                Tienda online de maquillaje y skincare importado en Argentina pensada para destacar estética editorial y conversión mobile.
-              </p>
-
-              <!-- Píldoras Técnicas -->
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Catálogo Editorial</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">E-Commerce</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Mobile-First</span>
-              </div>
-
-            </div>
-
-            <!-- CTA Único -->
-            <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end">
-              <a href="https://www.byjudite.com.ar/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#0055A5] text-white font-medium text-xs sm:text-sm transition-all active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-                <span>Visitar web en vivo ↗</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- PROYECTO 04: 11.04 DIGITAL -->
-          <article class="group bg-white rounded-3xl p-6 md:p-7 border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col justify-between">
-            <div class="space-y-5">
-
-              <!-- Mockup Safari Minimalista -->
-              <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
-                <div class="px-3.5 py-2.5 bg-slate-100/80 border-b border-slate-200/80 flex items-center justify-between">
-                  <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                    <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  </div>
-                  <span class="text-[11px] font-mono text-slate-400">1104digital.com</span>
-                  <span class="w-6"></span>
-                </div>
-                <div class="w-full h-48 sm:h-60 overflow-hidden bg-slate-100">
-                  <img src="./img/1104_Digital.png" alt="11.04 Digital" class="w-full h-[135%] object-cover object-top transition-transform duration-700 ease-out group-hover:-translate-y-1/4">
-                </div>
-              </div>
-
-              <!-- Título & Badge -->
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-display font-bold text-xl text-slate-900 tracking-tightest">
-                  11.04 Digital
-                </h3>
-                <span class="px-3 py-1 rounded-full bg-[#F1F5F9] text-[#0F172A] text-xs font-medium whitespace-nowrap">
-                  Estudio Creativo
-                </span>
-              </div>
-
-              <!-- Descripción (máx 2 líneas) -->
-              <p class="text-sm text-[#64748B] leading-relaxed font-normal line-clamp-2">
-                Sitio boutique de desarrollo experimental e identidad visual a medida para marcas y artistas que buscan diferenciarse.
-              </p>
-
-              <!-- Píldoras Técnicas -->
-              <div class="flex flex-wrap gap-2">
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Estudio Digital</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Dirección de Arte</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/70 text-[11px] font-mono text-slate-600">Custom Code</span>
-              </div>
-
-            </div>
-
-            <!-- CTA Único -->
-            <div class="pt-5 mt-5 border-t border-slate-100 flex justify-end">
-              <a href="https://1104digital.com" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-[#0055A5] text-white font-medium text-xs sm:text-sm transition-all active:scale-95 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
-                <span>Visitar web en vivo ↗</span>
-              </a>
-            </div>
-          </article>
-
+          <p class="text-[11px] font-mono text-slate-400 tracking-wide text-center">
+            <span id="commercialDeckCounter">01 / 05</span>
+            <span class="mx-2 text-slate-300">·</span>
+            <span class="sm:hidden">Deslizá o tocá el mazo para navegar</span>
+            <span class="hidden sm:inline">Clic en una card atrás para pasar · Clic al frente para Caso de Estudio</span>
+          </p>
         </div>
 
       </div>
@@ -688,6 +575,114 @@
   <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-full bg-[#0F172A] text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 flex items-center gap-2 border border-slate-700">
     <span class="w-2 h-2 rounded-full bg-[#0055A5]"></span>
     <span id="toastMessage">¡Correo copiado al portapapeles!</span>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DE CASO DE ESTUDIO (SECCIÓN 03 COMERCIAL)                           -->
+  <!-- ========================================================================= -->
+  <div id="caseStudyModal" class="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 modal-closed" role="dialog" aria-modal="true" aria-labelledby="caseStudyTitle" aria-hidden="true">
+    <div id="caseStudyDialog" class="bg-white w-full max-w-2xl max-h-[90dvh] rounded-[28px] border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Header del Modal -->
+      <div class="px-6 sm:px-8 pt-6 sm:pt-7 pb-5 border-b border-slate-200/80 bg-[#F8FAFC] flex items-start justify-between gap-4 shrink-0">
+        <div class="min-w-0">
+          <span id="caseStudyBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3FC] text-[#0055A5] border border-[#0055A5]/15 text-xs font-semibold">
+            Categoría
+          </span>
+          <h3 id="caseStudyTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tightest mt-2.5 leading-tight">
+            Título del Proyecto
+          </h3>
+          <p id="caseStudySubtitle" class="text-xs sm:text-sm text-[#64748B] leading-relaxed mt-1.5 font-normal">
+            Resumen del proyecto.
+          </p>
+        </div>
+
+        <button id="caseStudyCloseBtn" type="button" aria-label="Cerrar caso de estudio" class="min-w-[44px] min-h-[44px] rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-[#0F172A] flex items-center justify-center transition-all active:scale-95 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo Scrolleable con Bloques Estructurados -->
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+
+        <!-- Fila Superior: Rol + Stack -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- EQUIPO / ROL -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <div class="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#0055A5] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </div>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Equipo / Rol
+              </span>
+            </div>
+            <p id="caseStudyRole" class="text-sm font-medium text-[#0F172A] leading-relaxed"></p>
+          </div>
+
+          <!-- STACK & HERRAMIENTAS -->
+          <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2.5 mb-2.5">
+              <div class="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#0055A5] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                Stack &amp; Herramientas
+              </span>
+            </div>
+            <div id="caseStudyStack" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- EL DESAFÍO -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#0055A5] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              El Desafío
+            </span>
+          </div>
+          <p id="caseStudyChallenge" class="text-sm text-[#475569] leading-relaxed font-normal"></p>
+        </div>
+
+        <!-- SOLUCIÓN & ENTREGA -->
+        <div class="bg-[#F8FAFC] border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <div class="w-8 h-8 rounded-xl bg-[#EBF3FC] text-[#0055A5] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Solución &amp; Entrega
+            </span>
+          </div>
+          <p id="caseStudySolution" class="text-sm text-[#475569] leading-relaxed font-normal"></p>
+        </div>
+
+      </div>
+
+      <!-- Footer del Modal -->
+      <div class="px-6 sm:px-8 py-4 border-t border-slate-200/80 bg-[#F8FAFC] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <span id="caseStudyDomain" class="text-xs font-mono text-slate-500 text-center sm:text-left truncate"></span>
+        <a id="caseStudyLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#0055A5] hover:bg-[#003B7A] text-white font-medium text-sm shadow-md hover:shadow-lg transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
+          <span>Visitar Web ↗</span>
+        </a>
+      </div>
+
+    </div>
   </div>
 
   <!-- ========================================================================= -->
@@ -1081,6 +1076,471 @@
       }
       document.body.removeChild(temp);
     }
+
+    // 3. Sección 03: Deck 3D Interactivo + Modal de Caso de Estudio
+    (function initCommercialDeckAndModal() {
+      const COMMERCIAL_PROJECTS = [
+        {
+          id: "cl-hair-studio",
+          title: "CL Hair Studio",
+          category: "Estética & Turnos",
+          domain: "clhairstudio.netlify.app",
+          liveUrl: "https://clhairstudio.netlify.app",
+          image: "./img/CLHairStudio.png",
+          fallbackTheme: "cl-neon",
+          description: "Identidad visual y web mobile-first para estudio de peluquería, peinados y cuidado capilar en Villa Luro, con catálogo de servicios y derivación directa a Instagram.",
+          tags: ["Branding", "UX/UI Mobile-First", "Desarrollo Web"],
+          caseStudy: {
+            role: "Brand Designer, UX/UI Designer & Web Developer",
+            stack: ["Figma", "Figma Make", "Google Antigravity", "Canva", "WebP", "Netlify"],
+            challenge: "Profesionalizar la presencia digital del salón para acompañar su lanzamiento físico y filtrar consultas repetitivas por historias y mensajes directos (precios, qué incluye cada servicio de peluquería/tratamiento y líneas de productos), agilizando la reserva de turnos desde el celular.",
+            solution: "Diseño de identidad visual conectada con la estética real del estudio (espejo con onda de neón naranja) y desarrollo de landing page mobile-first con tarjetas de servicios de altura estandarizada, carrusel de productos capilares profesionales y CTAs directos a Instagram DM sin fricción."
+          }
+        },
+        {
+          id: "microsparty",
+          title: "MicrosParty",
+          category: "Boletería WhatsApp",
+          domain: "microsparty.com",
+          liveUrl: "https://microsparty.com",
+          image: "./img/Micros_Party.png",
+          description: "Plataforma de traslado a festivales y eventos masivos con flujo de reserva directa por WhatsApp en menos de 1 minuto.",
+          tags: ["UX Mobile", "Catálogo", "Conversión WhatsApp"],
+          caseStudy: {
+            role: "UX/UI Designer & Frontend Developer",
+            stack: ["HTML5", "Tailwind CSS", "JavaScript", "WhatsApp API", "Mobile-First"],
+            challenge: "Reducir el abandono en la reserva de traslados para festivales y recitales masivos, donde la mayoría de los usuarios consulta desde el celular con poco tiempo y necesita confirmar fecha, salida y precio sin pasos innecesarios.",
+            solution: "Diseño de catálogo escaneable por evento con selección directa de salida y derivación inmediata a WhatsApp con el mensaje prearmado, acortando el proceso de reserva a menos de un minuto."
+          }
+        },
+        {
+          id: "cirullo-abogados",
+          title: "Cirullo Abogados",
+          category: "Legal & Corporativo",
+          domain: "cirulloabogados.com.ar",
+          liveUrl: "https://cirulloabogados.com.ar/",
+          image: "./img/Cirulla_Abogados.png",
+          description: "Estudio jurídico especializado en derecho penal y asesoramiento legal, diseñado para proyectar autoridad y captar consultas.",
+          tags: ["Identidad Formal", "Web Corporativa", "Captación"],
+          caseStudy: {
+            role: "UI Designer & Web Developer",
+            stack: ["HTML5", "Tailwind CSS", "JavaScript", "SEO Técnico", "Responsive Design"],
+            challenge: "Construir una presencia digital sobria y confiable para un estudio jurídico especializado en derecho penal, ordenando áreas de práctica complejas de forma clara para clientes que buscan asesoramiento urgente.",
+            solution: "Arquitectura editorial de alta jerarquía visual, paleta corporativa formal y puntos de contacto estratégicos pensados para transmitir solidez institucional y convertir visitas en consultas directas."
+          }
+        },
+        {
+          id: "by-judite",
+          title: "By Judité",
+          category: "Beauty & Skincare",
+          domain: "www.byjudite.com.ar",
+          liveUrl: "https://www.byjudite.com.ar/",
+          image: "./img/By_Judite.png",
+          description: "Tienda online de maquillaje y skincare importado en Argentina pensada para destacar estética editorial y conversión mobile.",
+          tags: ["Catálogo Editorial", "E-Commerce", "Mobile-First"],
+          caseStudy: {
+            role: "UX/UI Designer & E-Commerce Developer",
+            stack: ["Diseño Editorial", "E-Commerce", "UX Mobile", "Optimización Web", "Branding Digital"],
+            challenge: "Diferenciar una tienda de maquillaje y skincare importado en Argentina frente a catálogos genéricos, elevando la percepción de marca mientras se mantiene una compra rápida desde dispositivos móviles.",
+            solution: "Tienda online con dirección de arte limpia y luminosa, fichas de producto enfocadas en fotografía y beneficios clave, y un recorrido de compra optimizado para conversión mobile."
+          }
+        },
+        {
+          id: "1104-digital",
+          title: "11.04 Digital",
+          category: "Estudio Creativo",
+          domain: "1104digital.com",
+          liveUrl: "https://1104digital.com",
+          image: "./img/1104_Digital.png",
+          description: "Sitio boutique de desarrollo experimental e identidad visual a medida para marcas y artistas que buscan diferenciarse.",
+          tags: ["Estudio Digital", "Dirección de Arte", "Custom Code"],
+          caseStudy: {
+            role: "Creative Developer & Art Director",
+            stack: ["HTML5", "CSS3", "JavaScript", "Microinteracciones", "Dirección de Arte"],
+            challenge: "Posicionar un estudio digital boutique con una narrativa visual distintiva capaz de demostrar craft técnico y criterio estético desde el primer segundo de navegación.",
+            solution: "Desarrollo a medida con composición editorial, animaciones fluidas y presentación clara de servicios creativos orientada a atraer marcas y proyectos independientes."
+          }
+        }
+      ];
+
+      const viewport = document.getElementById("commercialDeckViewport");
+      const track = document.getElementById("commercialDeckTrack");
+      const dotsContainer = document.getElementById("commercialDeckDots");
+      const counterEl = document.getElementById("commercialDeckCounter");
+      const prevButtons = [
+        document.getElementById("commercialDeckPrev"),
+        document.getElementById("commercialDeckPrevSide")
+      ].filter(Boolean);
+      const nextButtons = [
+        document.getElementById("commercialDeckNext"),
+        document.getElementById("commercialDeckNextSide")
+      ].filter(Boolean);
+
+      const modal = document.getElementById("caseStudyModal");
+      const modalCloseBtn = document.getElementById("caseStudyCloseBtn");
+      const modalBadge = document.getElementById("caseStudyBadge");
+      const modalTitle = document.getElementById("caseStudyTitle");
+      const modalSubtitle = document.getElementById("caseStudySubtitle");
+      const modalRole = document.getElementById("caseStudyRole");
+      const modalStack = document.getElementById("caseStudyStack");
+      const modalChallenge = document.getElementById("caseStudyChallenge");
+      const modalSolution = document.getElementById("caseStudySolution");
+      const modalDomain = document.getElementById("caseStudyDomain");
+      const modalLiveLink = document.getElementById("caseStudyLiveLink");
+
+      if (!track || !dotsContainer || !viewport) return;
+
+      let activeIndex = 0;
+      let lastFocusedEl = null;
+      const total = COMMERCIAL_PROJECTS.length;
+      const cardElements = [];
+      const dotElements = [];
+
+      // Renderizar tarjetas del mazo 3D
+      COMMERCIAL_PROJECTS.forEach((project, idx) => {
+        const card = document.createElement("article");
+        card.dataset.index = String(idx);
+        card.className = "commercial-deck-card bg-white rounded-[26px] p-4 sm:p-6 border border-slate-200 flex flex-col justify-between cursor-pointer select-none";
+
+        const fallbackBg = project.fallbackTheme === "cl-neon"
+          ? "bg-[#111114]"
+          : "bg-slate-100";
+
+        const fallbackMarkup = project.fallbackTheme === "cl-neon"
+          ? `<div class="hidden min-h-[200px] sm:min-h-[280px] items-center justify-center flex-col gap-2 bg-gradient-to-br from-[#0F0F12] via-[#1A1410] to-[#0F0F12] p-6 text-center" data-fallback>
+               <div class="w-40 h-20 rounded-full border-2 border-[#FF5E1A] shadow-[0_0_28px_rgba(255,94,26,0.75)] opacity-90"></div>
+               <span class="font-display font-bold text-lg text-white tracking-tight mt-2">CL Hair Studio</span>
+               <span class="text-[11px] font-mono text-[#FF8A50]">Villa Luro · Peluquería &amp; Cuidado Capilar</span>
+             </div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="space-y-4 sm:space-y-5">
+            <!-- Captura Hero Completa sin Marco ni Recorte -->
+            <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200/70 ${fallbackBg}">
+              ${fallbackMarkup}
+              <img
+                src="${project.image}"
+                alt="Vista previa de ${project.title}"
+                loading="${idx === 0 ? "eager" : "lazy"}"
+                class="relative z-10 w-full h-auto block"
+              >
+            </div>
+
+            <!-- Título & Badge de Categoría -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-[#0F172A] tracking-tightest">
+                ${project.title}
+              </h3>
+              <span class="px-3 py-1 rounded-full bg-[#EBF3FC] text-[#0055A5] border border-[#0055A5]/15 text-xs font-semibold whitespace-nowrap">
+                ${project.category}
+              </span>
+            </div>
+
+            <!-- Descripción Corta -->
+            <p class="text-sm text-[#64748B] leading-relaxed font-normal">
+              ${project.description}
+            </p>
+
+            <!-- Tags Técnicos -->
+            <div class="flex flex-wrap gap-2">
+              ${project.tags.map((tag) => `<span class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200/80 text-[11px] font-mono text-slate-600">${tag}</span>`).join("")}
+            </div>
+          </div>
+
+          <!-- Botonera de Acción (Caso de Estudio + Web en Vivo) -->
+          <div class="deck-card-actions pt-5 mt-5 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <button type="button" data-action="case-study" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#EBF3FC] hover:bg-[#0055A5] text-[#0055A5] hover:text-white border border-[#0055A5]/20 font-semibold text-xs sm:text-sm transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Caso de Estudio</span>
+            </button>
+
+            <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" data-action="live-link" class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0055A5] hover:bg-[#003B7A] text-white font-medium text-xs sm:text-sm transition-all active:scale-95 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5] focus-visible:ring-offset-2">
+              <span>Visitar web en vivo ↗</span>
+            </a>
+          </div>
+        `;
+
+        // Fallback elegante si falta la captura
+        const imgEl = card.querySelector("img");
+        const fallbackEl = card.querySelector("[data-fallback]");
+        if (imgEl && fallbackEl) {
+          imgEl.addEventListener("error", () => {
+            imgEl.classList.add("hidden");
+            fallbackEl.classList.remove("hidden");
+            fallbackEl.classList.add("flex");
+          });
+        }
+
+        // Click en botón "Visitar web en vivo" no dispara el modal ni cambia el mazo
+        const liveAnchor = card.querySelector('[data-action="live-link"]');
+        if (liveAnchor) {
+          liveAnchor.addEventListener("click", (e) => {
+            if (idx !== activeIndex) {
+              e.preventDefault();
+              return;
+            }
+            e.stopPropagation();
+          });
+        }
+
+        // Click en botón "Caso de Estudio"
+        const caseBtn = card.querySelector('[data-action="case-study"]');
+        if (caseBtn) {
+          caseBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (idx === activeIndex) {
+              openCaseStudyModal(project);
+            } else {
+              setActiveIndex(idx);
+            }
+          });
+        }
+
+        // Click sobre la card: atrás -> traer al frente; activa -> abrir modal
+        card.addEventListener("click", () => {
+          if (idx !== activeIndex) {
+            setActiveIndex(idx);
+          } else {
+            openCaseStudyModal(project);
+          }
+        });
+
+        track.appendChild(card);
+        cardElements.push(card);
+
+        // Crear indicador dot con nombre del proyecto
+        const dotBtn = document.createElement("button");
+        dotBtn.type = "button";
+        dotBtn.setAttribute("role", "tab");
+        dotBtn.setAttribute("aria-label", `Ver proyecto ${project.title}`);
+        dotBtn.className = "min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-2 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]";
+        dotBtn.innerHTML = `
+          <span class="dot-indicator w-2 h-2 rounded-full transition-all shrink-0"></span>
+          <span class="dot-label whitespace-nowrap">${project.title}</span>
+        `;
+        dotBtn.addEventListener("click", () => setActiveIndex(idx));
+        dotsContainer.appendChild(dotBtn);
+        dotElements.push(dotBtn);
+      });
+
+      function updateDeckLayout() {
+        const vw = window.innerWidth;
+        const isMobile = vw < 640;
+        const isDesktop = vw >= 1024;
+        const stepX1 = isDesktop ? 74 : 38;
+        const stepX2 = isDesktop ? 132 : 68;
+
+        cardElements.forEach((card, idx) => {
+          const isActive = idx === activeIndex;
+          const actionsEl = card.querySelector(".deck-card-actions");
+
+          if (isMobile) {
+            // Stack vertical 3D en mobile para evitar cualquier desborde horizontal
+            const diff = (idx - activeIndex + total) % total;
+            card.style.transformOrigin = "center top";
+
+            if (diff === 0) {
+              card.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+              card.style.zIndex = "40";
+              card.style.opacity = "1";
+              card.style.boxShadow = "0 22px 48px -12px rgba(15, 23, 42, 0.14), 0 8px 20px -6px rgba(0, 85, 165, 0.08)";
+            } else if (diff === 1) {
+              card.style.transform = "translate3d(0px, -22px, -55px) scale(0.94)";
+              card.style.zIndex = "30";
+              card.style.opacity = "0.92";
+              card.style.boxShadow = "0 14px 30px -10px rgba(15, 23, 42, 0.10)";
+            } else if (diff === 2) {
+              card.style.transform = "translate3d(0px, -42px, -110px) scale(0.88)";
+              card.style.zIndex = "20";
+              card.style.opacity = "0.78";
+              card.style.boxShadow = "0 10px 24px -10px rgba(15, 23, 42, 0.08)";
+            } else if (diff === 3) {
+              card.style.transform = "translate3d(0px, -58px, -165px) scale(0.82)";
+              card.style.zIndex = "10";
+              card.style.opacity = "0.52";
+              card.style.boxShadow = "0 6px 16px -8px rgba(15, 23, 42, 0.06)";
+            } else {
+              card.style.transform = "translate3d(0px, -70px, -210px) scale(0.76)";
+              card.style.zIndex = "5";
+              card.style.opacity = "0.25";
+              card.style.boxShadow = "none";
+            }
+          } else {
+            // Deck 3D escalonado hacia atrás y a los costados en tablet/desktop
+            const half = Math.floor(total / 2);
+            const signed = ((idx - activeIndex + total + half) % total) - half;
+            const absPos = Math.abs(signed);
+            card.style.transformOrigin = "center center";
+
+            if (signed === 0) {
+              card.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)";
+              card.style.zIndex = "40";
+              card.style.opacity = "1";
+              card.style.boxShadow = "0 26px 60px -15px rgba(15, 23, 42, 0.15), 0 10px 26px -8px rgba(0, 85, 165, 0.10)";
+            } else if (absPos === 1) {
+              card.style.transform = `translate3d(${signed * stepX1}px, -14px, -75px) scale(0.94) rotateY(${-signed * 3.5}deg)`;
+              card.style.zIndex = "30";
+              card.style.opacity = "0.90";
+              card.style.boxShadow = "0 16px 36px -12px rgba(15, 23, 42, 0.11)";
+            } else {
+              card.style.transform = `translate3d(${Math.sign(signed) * stepX2}px, -26px, -150px) scale(0.88) rotateY(${-Math.sign(signed) * 6}deg)`;
+              card.style.zIndex = "20";
+              card.style.opacity = "0.72";
+              card.style.boxShadow = "0 10px 24px -10px rgba(15, 23, 42, 0.08)";
+            }
+          }
+
+          card.classList.toggle("border-[#0055A5]/30", isActive);
+          card.classList.toggle("hover:border-[#0055A5]/50", !isActive);
+          card.setAttribute("aria-hidden", isActive ? "false" : "true");
+
+          if (actionsEl) {
+            actionsEl.classList.toggle("pointer-events-none", !isActive);
+          }
+        });
+
+        // Actualizar indicadores tipo dots con nombre
+        dotElements.forEach((btn, idx) => {
+          const isActive = idx === activeIndex;
+          const dot = btn.querySelector(".dot-indicator");
+          const label = btn.querySelector(".dot-label");
+
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+          if (isActive) {
+            btn.className = "min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-2 border bg-[#0055A5] text-white border-[#0055A5] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]";
+            if (dot) dot.className = "dot-indicator w-2 h-2 rounded-full bg-white shrink-0";
+            if (label) label.className = "dot-label whitespace-nowrap";
+          } else {
+            btn.className = "min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-2 border bg-white hover:bg-slate-50 text-slate-600 hover:text-[#0055A5] border-slate-200 hover:border-[#0055A5]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0055A5]";
+            if (dot) dot.className = "dot-indicator w-2 h-2 rounded-full bg-slate-300 shrink-0";
+            if (label) label.className = "dot-label hidden sm:inline whitespace-nowrap";
+          }
+        });
+
+        if (counterEl) {
+          const currentStr = String(activeIndex + 1).padStart(2, "0");
+          const totalStr = String(total).padStart(2, "0");
+          counterEl.textContent = `${currentStr} / ${totalStr}`;
+        }
+      }
+
+      function setActiveIndex(nextIdx) {
+        activeIndex = (nextIdx + total) % total;
+        updateDeckLayout();
+      }
+
+      prevButtons.forEach((btn) => btn.addEventListener("click", () => setActiveIndex(activeIndex - 1)));
+      nextButtons.forEach((btn) => btn.addEventListener("click", () => setActiveIndex(activeIndex + 1)));
+
+      // Navegación por teclado en el deck
+      viewport.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setActiveIndex(activeIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setActiveIndex(activeIndex + 1);
+        }
+      });
+
+      // Soporte para Swipe Táctil en mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchDeltaX = 0;
+      let touchDeltaY = 0;
+
+      viewport.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchDeltaX = 0;
+        touchDeltaY = 0;
+      }, { passive: true });
+
+      viewport.addEventListener("touchmove", (e) => {
+        if (e.touches.length !== 1) return;
+        touchDeltaX = e.touches[0].clientX - touchStartX;
+        touchDeltaY = e.touches[0].clientY - touchStartY;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", () => {
+        if (Math.abs(touchDeltaX) > 45 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY) * 1.2) {
+          if (touchDeltaX < 0) {
+            setActiveIndex(activeIndex + 1);
+          } else {
+            setActiveIndex(activeIndex - 1);
+          }
+        }
+        touchDeltaX = 0;
+        touchDeltaY = 0;
+      }, { passive: true });
+
+      window.addEventListener("resize", updateDeckLayout);
+
+      // Lógica del Modal de Caso de Estudio
+      function openCaseStudyModal(project) {
+        if (!modal) return;
+        lastFocusedEl = document.activeElement;
+
+        if (modalBadge) modalBadge.textContent = project.category;
+        if (modalTitle) modalTitle.textContent = project.title;
+        if (modalSubtitle) modalSubtitle.textContent = project.description;
+        if (modalRole) modalRole.textContent = project.caseStudy.role;
+        if (modalChallenge) modalChallenge.textContent = project.caseStudy.challenge;
+        if (modalSolution) modalSolution.textContent = project.caseStudy.solution;
+        if (modalDomain) modalDomain.textContent = project.domain;
+        if (modalLiveLink) modalLiveLink.href = project.liveUrl;
+
+        if (modalStack) {
+          modalStack.innerHTML = project.caseStudy.stack
+            .map((tool) => `<span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-mono text-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">${tool}</span>`)
+            .join("");
+        }
+
+        modal.classList.remove("modal-closed");
+        modal.classList.add("modal-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        if (modalCloseBtn) modalCloseBtn.focus();
+      }
+
+      function closeCaseStudyModal() {
+        if (!modal || modal.classList.contains("modal-closed")) return;
+        modal.classList.remove("modal-open");
+        modal.classList.add("modal-closed");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      if (modalCloseBtn) {
+        modalCloseBtn.addEventListener("click", closeCaseStudyModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            closeCaseStudyModal();
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeCaseStudyModal();
+        }
+      });
+
+      // Inicializar posiciones del mazo
+      updateDeckLayout();
+    })();
   </script>
 
 </body>
